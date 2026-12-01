@@ -1,0 +1,30 @@
+/* eta-changes – additions on top of the shared Customs Checker styles */
+:root{--imp:#C6EFCE;--minor:#FCD5B4;--late:#FFC7CE;--imp-ink:#006100;--minor-ink:#974706;--late-ink:#9C0006}
+.drops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.drops .drop{padding:44px 22px 30px}
+.drops .drop h2{font-size:24px}
+.drop .num{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--inv);color:#fff;font-weight:700;margin-bottom:10px}
+:root[data-theme="dark"] .drop .num{color:#0F141A}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .drop .num{color:#0F141A}}
+.drop.has{border-style:solid;border-color:var(--ok)}
+.drop.has .num{background:var(--ok)}
+.drop .chosen{margin:14px auto 0;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13px;color:var(--ok);font-weight:600;overflow-wrap:anywhere;min-height:1.4em}
+@media (max-width:700px){.drops{grid-template-columns:1fr}}
+.runrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0 0}
+.btn.big{padding:12px 24px;font-size:16px}
+.remember{flex-direction:row!important;align-items:center;gap:8px!important;font-size:14px!important;color:var(--ink)!important;cursor:pointer}
+.remember input{width:18px;height:18px;margin:0}
+.facts{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.fact.imp{border-left:5px solid var(--imp-ink)}.fact.minor{border-left:5px solid var(--minor-ink)}.fact.late{border-left:5px solid var(--late-ink)}
+.fact.shp{border-left:5px solid var(--inv)}.fact.off{opacity:.6}
+.small{font-size:14px;margin:0 0 4px}
+table.eta{font-size:13px}
+table.eta th{white-space:nowrap;background:#1F3864;color:#fff;font-weight:600}
+table.eta td{white-space:nowrap}
+table.eta td:first-child{font-family:inherit;font-size:13px}
+table.eta td.c{text-align:center}
+td.imp{background:var(--imp);color:var(--imp-ink)}td.minor{background:var(--minor);color:var(--minor-ink)}td.late{background:var(--late);color:var(--late-ink)}
+.rules summary{cursor:pointer;font-weight:600}
+.rules .notes{margin-top:10px}
+.verdict .btn{text-decoration:none;display:inline-block}
+table.eta th{text-align:center}

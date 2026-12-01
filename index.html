@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ETA Changes – Chauvet Europe</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="eta.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚢</text></svg>">
+</head>
+<body class="locked">
+<section id="gate" class="gate">
+  <form id="gForm" class="gatebox" autocomplete="on">
+    <img class="logo" src="img/chauvet-logo.png" alt="Chauvet – Value · Innovation · Performance">
+    <h1>ETA Changes</h1>
+    <p class="muted">For Chauvet employees only. Sign in with your Chauvet email address and the team password.</p>
+    <label>Email address<input id="gEmail" type="email" placeholder="name@chauvetlighting.com" autocomplete="username" required></label>
+    <label>Password<input id="gPass" type="password" autocomplete="current-password"></label>
+    <label class="remember"><input id="gRemember" type="checkbox" checked> Remember me on this computer</label>
+    <button class="btn primary" type="submit">Sign in</button>
+    <p id="gMsg" class="gmsg" role="alert"></p>
+    <p class="gatefoot">No access yet? <a href="request.html">Request access</a></p>
+  </form>
+</section>
+<div id="app" hidden>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <img class="logo" src="img/chauvet-logo.png" alt="Chauvet – Value · Innovation · Performance">
+      <div>
+      <h1>ETA Changes</h1>
+      <p>Compares the last EU Shipping Plan with the current EU Purchase Orders Details and builds the weekly ETA changes workbook. Everything happens on this computer: nothing is sent or stored.</p>
+      </div>
+    </div>
+    <div class="legend" aria-label="Colour code used in the workbook">
+      <span><i style="background:var(--imp)"></i>Date improved</span>
+      <span><i style="background:var(--minor)"></i>Minor delay (1–7 days)</span>
+      <span><i style="background:var(--late)"></i>Date delayed (8+ days)</span>
+    </div>
+  </header>
+  <div class="grid">
+    <main>
+      <section id="intro">
+        <div class="drops">
+          <div class="drop" id="drop1" role="button" tabindex="0" aria-label="Choose the previous shipping plan">
+            <span class="num">1</span>
+            <h2>Previous shipping plan</h2>
+            <p>The plan that was sent out last time:<br><span class="mono">EU Shipping Plan YYYYMMDD.xlsx</span></p>
+            <span class="btn primary pick">Choose file</span>
+            <p class="chosen" id="name1"></p>
+          </div>
+          <div class="drop" id="drop2" role="button" tabindex="0" aria-label="Choose the current purchase order details">
+            <span class="num">2</span>
+            <h2>Current purchase order details</h2>
+            <p>With the tabs Pending, In Transit and Received POs:<br><span class="mono">EU Purchase Orders Details version X.xlsm</span></p>
+            <span class="btn primary pick">Choose file</span>
+            <p class="chosen" id="name2"></p>
+          </div>
+        </div>
+        <input type="file" id="picker1" accept=".xlsx,.xlsm,.xls" hidden>
+        <input type="file" id="picker2" accept=".xlsx,.xlsm,.xls" hidden>
+        <p class="runrow"><button class="btn primary big" id="run" disabled>Build the report</button> <span class="muted" id="runHint">Choose both files. Tip: you can also drop both files at once on either box.</span></p>
+        <div class="how">
+          <div><b>1. Choose the two files</b>The shipping plan sent out last time and today's purchase order details.</div>
+          <div><b>2. Build the report</b>The purchase order details file is large: reading takes 10–20 seconds.</div>
+          <div><b>3. Download the workbook</b><span id="howName">Chauvet EU - ETA changes - Wxx yyyy</span>.xlsx</div>
+        </div>
+      </section>
+      <section id="work" class="card" hidden>
+        <h3>Building the report</h3>
+        <ol id="steps"><li>Read shipping plan</li><li>Read purchase order details</li><li>Compare</li><li>Build workbook</li></ol>
+      </section>
+      <div id="result" hidden>
+        <div class="verdict" id="verdict">
+          <p class="ref" id="vRef"></p>
+          <h2 id="vTitle"></h2>
+          <p class="sub" id="vSub"></p>
+          <a class="btn primary" id="dl" href="#" download>Download the workbook</a>
+        </div>
+        <div class="facts" id="facts"></div>
+        <section class="card" id="changes">
+          <h3>Lines with a change</h3>
+          <p class="muted small">The same view the workbook opens with: "No change" and "New PO" are filtered out there. Switch them back on with the filter on Comments.</p>
+          <div class="tablewrap"><table class="eta"><thead><tr><th>Loc.</th><th>Line</th><th>PO number</th><th>ITEMNO.</th><th>Qty</th><th>Ship method</th><th>ETA</th><th>Previous ETA</th><th>Days +/-</th><th>Ready at factory</th><th>Previous ready</th><th>Status</th><th>Remarks</th><th>Comments</th></tr></thead><tbody id="tb"></tbody></table></div>
+        </section>
+      </div>
+      <div class="notice" id="err" hidden></div>
+      <p style="margin-top:8px" id="againWrap" hidden><button class="btn" id="again">Next report</button></p>
+      <details class="card quiet rules">
+        <summary>How the report decides</summary>
+        <ul class="notes">
+          <li>Lines are matched on purchase order number + line number. Locations 4 and 104 are left out.</li>
+          <li>The ETA is the Exp. Arrival date: the new ETA comes from the purchase order details, the previous ETA from the shipping plan. Ready dates (new and previous) are shown for information.</li>
+          <li>ETA earlier: <b>Date improved</b>. 1–7 days later: <b>Minor delay</b>. 8 or more days later: <b>Date delayed</b>. Same date: <b>No change</b>.</li>
+          <li>Lines now on the In Transit tab: <b>Shipped, check Incoming Shipments</b>. Remarks show "Container:" for SEA when the container number is a valid ISO 6346 number (4 letters + 7 digits, check digit correct), otherwise "To be advised"; "Tracking:" (BL #) for AIR and "Reference:" (BL #) for other ship methods.</li>
+          <li>Lines now on the Received POs tab: <b>Received</b>, with the receipt date.</li>
+          <li>EU pending purchase orders that were not on the shipping plan: <b>New PO</b>. Plan lines missing from the purchase order details are flagged "cancelled?".</li>
+          <li>The file name uses the week of the day the report is built: Chauvet EU - ETA changes - W<i>week</i> <i>year</i>.</li>
+        </ul>
+      </details>
+      <footer>Signed in as <span id="who"></span> – <button class="linkbtn" id="logout" type="button">sign out</button><br><span id="version"></span> – new rules are added as updates.</footer>
+    </main>
+  </div>
+</div>
+</div>
+<script src="config.js"></script>
+<script src="gate.js"></script>
+<script src="lib/jszip.min.js"></script>
+<script src="lib/xlsx.full.min.js"></script>
+<script src="lib/exceljs.min.js"></script>
+<script src="src/core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
