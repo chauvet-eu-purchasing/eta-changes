@@ -6,7 +6,7 @@ window.ACCESS_CONFIG = {
   requestTo: "dwyffels@chauvetlighting.eu",
   // Password as a code (hash). Now the same team password as the Customs Checker.
   // New password? Open password.html, type the new password and paste the line here.
-  passwordHash: "b8aba4ad04cfe4259ecfc0a5f2bad5f55a3df2e879f84c02e9c0dd36d2a4d3a0",
+  passwordHash: "11671445f1c6e77937ef352d597d6d493c70b6acf45c90fa1fca0123436d8053",
   // "Remember me" ticked: how long someone stays signed in on the same computer (days).
   // Not ticked: signed in until the browser is closed.
   rememberDays: 30
