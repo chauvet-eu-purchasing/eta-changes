@@ -1,7 +1,7 @@
 /* eta-changes – page logic. Everything runs in the browser: no file leaves this computer. */
 (function () {
   "use strict";
-  const VERSION = "1.1 (01-12-2026)";
+  const VERSION = "1.2 (02-12-2026)";
   const $ = (s) => document.querySelector(s);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined && text !== null) e.textContent = text; return e; };
   $("#version").textContent = "Version " + VERSION;

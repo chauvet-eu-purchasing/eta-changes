@@ -29,7 +29,17 @@
     e.preventDefault();
     const email = $("#gEmail").value.trim(), msg = $("#gMsg"), remember = $("#gRemember").checked;
     if (!emailOk()) { msg.textContent = "Please use your Chauvet email address (…@chauvetlighting.com or …@chauvetlighting.eu)."; return; }
-    if ((await sha(SALT + $("#gPass").value)) !== C.passwordHash) { msg.textContent = "The password is not correct. No password yet? Use 'Request access' below."; return; }
+    const typed = await sha(SALT + $("#gPass").value);
+    if (typed !== C.passwordHash) {
+      // The browser may still hold an old config.js (GitHub Pages lets it keep files for 10 minutes):
+      // fetch the newest password code from the site before refusing.
+      try {
+        const t = await (await fetch("config.js?nc=" + Date.now(), { cache: "no-store" })).text();
+        const m = t.match(/passwordHash:\s*"([0-9a-f]{64})"/i);
+        if (m && m[1].toLowerCase() !== C.passwordHash) C.passwordHash = m[1].toLowerCase();
+      } catch (e3) {}
+    }
+    if (typed !== C.passwordHash) { msg.textContent = "The password is not correct. No password yet? Use 'Request access' below."; return; }
     const rec = JSON.stringify({ email, h: C.passwordHash, until: Date.now() + (remember ? C.rememberDays * 864e5 : 864e5) });
     try {
       if (remember) { localStorage.setItem(KEY, rec); localStorage.setItem(MAILKEY, email); }
