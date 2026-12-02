@@ -24,9 +24,13 @@
   }
   const s = saved(); if (s) unlock(s);
   try { const m = localStorage.getItem(MAILKEY); if (m) $("#gEmail").value = m; } catch (e) {}
+  // The browser saves the password as "<email> (ETA Changes)", apart from the Customs Checker password.
+  const tag = () => { const v = $("#gEmail").value.trim(); $("#gUser").value = v ? v + " (ETA Changes)" : ""; };
+  $("#gEmail").addEventListener("input", tag); tag();
+  $("#gShow").addEventListener("click", () => { const p = $("#gPass"), show = p.type === "password"; p.type = show ? "text" : "password"; $("#gShow").textContent = show ? "hide" : "show"; });
   const emailOk = () => C.allowedDomain.test($("#gEmail").value.trim());
   $("#gForm").addEventListener("submit", async (e) => {
-    e.preventDefault();
+    e.preventDefault(); tag();
     const email = $("#gEmail").value.trim(), msg = $("#gMsg"), remember = $("#gRemember").checked;
     if (!emailOk()) { msg.textContent = "Please use your Chauvet email address (…@chauvetlighting.com or …@chauvetlighting.eu)."; return; }
     const typed = await sha(SALT + $("#gPass").value);
@@ -39,7 +43,7 @@
         if (m && m[1].toLowerCase() !== C.passwordHash) C.passwordHash = m[1].toLowerCase();
       } catch (e3) {}
     }
-    if (typed !== C.passwordHash) { msg.textContent = "The password is not correct. No password yet? Use 'Request access' below."; return; }
+    if (typed !== C.passwordHash) { msg.textContent = "The password is not correct. Your browser may have filled in the Customs Checker password: clear the field and type the ETA Changes password (click 'show' to check it). No password yet? Use 'Request access' below."; return; }
     const rec = JSON.stringify({ email, h: C.passwordHash, until: Date.now() + (remember ? C.rememberDays * 864e5 : 864e5) });
     try {
       if (remember) { localStorage.setItem(KEY, rec); localStorage.setItem(MAILKEY, email); }

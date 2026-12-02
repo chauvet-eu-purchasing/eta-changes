@@ -14,8 +14,10 @@
     <img class="logo" src="img/chauvet-logo.png" alt="Chauvet – Value · Innovation · Performance">
     <h1>ETA Changes</h1>
     <p class="muted">For Chauvet employees only. Sign in with your Chauvet email address and the team password.</p>
-    <label>Email address<input id="gEmail" type="email" placeholder="name@chauvetlighting.com" autocomplete="username" required></label>
-    <label>Password<input id="gPass" type="password" autocomplete="current-password"></label>
+    <label>Email address<input id="gEmail" type="email" placeholder="name@chauvetlighting.com" autocomplete="email" required></label>
+    <!-- Name the browser saves the password under, so it is kept apart from the Customs Checker password (same web address). -->
+    <input id="gUser" class="pmuser" type="text" name="username" autocomplete="username" tabindex="-1" aria-hidden="true">
+    <label>ETA Changes password<span class="pwrow"><input id="gPass" type="password" name="password" autocomplete="current-password"><button class="linkbtn" type="button" id="gShow">show</button></span></label>
     <label class="remember"><input id="gRemember" type="checkbox" checked> Remember me on this computer</label>
     <button class="btn primary" type="submit">Sign in</button>
     <p id="gMsg" class="gmsg" role="alert"></p>

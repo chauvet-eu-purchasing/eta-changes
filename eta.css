@@ -28,3 +28,5 @@ td.imp{background:var(--imp);color:var(--imp-ink)}td.minor{background:var(--mino
 .rules .notes{margin-top:10px}
 .verdict .btn{text-decoration:none;display:inline-block}
 table.eta th{text-align:center}
+.pmuser{position:absolute;left:-10000px;width:1px;height:1px;opacity:0}
+.pwrow{display:flex;gap:10px;align-items:center}.pwrow input{flex:1}.pwrow .linkbtn{font-size:13px;color:var(--muted)}
